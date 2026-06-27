@@ -1,5 +1,9 @@
-ultralytics
-opencv-python
-numpy
-tqdm
-PyYAML
+# LƯU Ý: torch + torchvision phải cài RIÊNG theo CUDA của GPU (xem README), KHÔNG để trong file này.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# Đã test với: torch==2.6.0+cu124, torchvision==0.21.0+cu124 (RTX 4060, CUDA 12.4)
+
+ultralytics==8.4.80
+opencv-python-headless==4.13.0.92
+numpy==2.4.4
+tqdm==4.68.3
+PyYAML==6.0.3

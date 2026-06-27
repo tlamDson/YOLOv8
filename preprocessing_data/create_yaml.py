@@ -1,13 +1,13 @@
 import yaml
 import os
 
-dataset_path = "URPC2020_CLAHE"
+dataset_path = os.path.abspath("data/URPC2020_CLAHE")
 
 class_names = [
-    "echinus",
-    "starfish",
     "holothurian",
-    "scallop"
+    "echinus",
+    "scallop",
+    "starfish"
 ]
 
 data = {

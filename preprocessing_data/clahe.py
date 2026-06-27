@@ -83,8 +83,8 @@ def process_dataset(input_folder, output_folder):
         list(tqdm(executor.map(process_single_image, tasks), total=len(tasks), desc="Progress"))
 
 if __name__ == "__main__":
-    src_root = "URPC2020_YOLO"
-    dst_root = "URPC2020_CLAHE"
+    src_root = "data/URPC2020_YOLO"
+    dst_root = "data/URPC2020_CLAHE"
 
     for folder_name in ["train", "val", "test"]:
         input_img_dir = f"{src_root}/images/{folder_name}"

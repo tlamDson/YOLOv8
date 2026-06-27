@@ -1,0 +1,14 @@
+name: yolov8-p2
+channels:
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      # torch/torchvision: cài RIÊNG theo CUDA của GPU sau khi tạo env, xem README
+      #   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+      - ultralytics==8.4.80
+      - opencv-python-headless==4.13.0.92
+      - numpy==2.4.4
+      - tqdm==4.68.3
+      - PyYAML==6.0.3
