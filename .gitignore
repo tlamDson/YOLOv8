@@ -1,0 +1,18 @@
+# Data (raw + generated) - không commit
+data/
+
+# Kết quả train & log
+runs/
+logs/
+
+# Model weights
+*.pt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
