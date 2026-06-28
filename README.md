@@ -4,38 +4,72 @@ Dự án này sử dụng kiến trúc mạng YOLOv8 đã được tinh chỉnh 
 
 ## Cấu trúc thư mục
 
-- `URPC2020.zip`: File chứa tập dữ liệu gốc.
-- `preprocessing_data/scripts.sh`: Script giải nén và chuyển đổi cấu trúc thư mục dữ liệu sang chuẩn YOLO (`URPC2020_YOLO`).
-- `preprocessing_data/clahe.py`: Script áp dụng thuật toán Gray World (phiên bản giới hạn) và CLAHE để cải thiện chất lượng ảnh, sau đó lưu vào thư mục `URPC2020_CLAHE`.
-- `preprocessing_data/create_yaml.py`: Tạo file cấu hình `data.yaml` định nghĩa các lớp nhãn (echinus, starfish, holothurian, scallop).
-- `train.py`: File code chính dùng để huấn luyện mô hình.
-- `requirements.txt`: Danh sách các thư viện cần thiết.
+Toàn bộ dữ liệu nằm trong thư mục `data/` và **không** được commit lên git (xem `.gitignore`). Người dùng tự đặt dataset vào `data/URPC2020`.
+
+```
+YOLOv_with_P2/
+├── environment.yml / requirements.txt   # môi trường
+├── yolov8n_p2.yaml                       # kiến trúc YOLOv8n + nhánh P2
+├── train.py                              # script huấn luyện
+├── preprocessing_data/
+│   ├── clahe.py                          # Gray World + CLAHE -> data/URPC2020_CLAHE
+│   └── create_yaml.py                    # tạo data/URPC2020_CLAHE/data.yaml
+└── data/                                 # (gitignored) toàn bộ dữ liệu
+    ├── URPC2020/                         # raw - bạn tự đặt vào (train/valid/test)
+    ├── URPC2020_YOLO/                    # sinh ra: cấu trúc chuẩn YOLO
+    └── URPC2020_CLAHE/                   # sinh ra: ảnh đã tăng cường + data.yaml
+```
+
+Lưu ý thứ tự lớp đúng theo dataset là: `holothurian, echinus, scallop, starfish`.
 
 ## Hướng dẫn cài đặt và chạy dự án
 
-### Bước 1: Cài đặt các thư viện cần thiết
-Đảm bảo bạn đã cài đặt Python. Cài đặt các thư viện phụ thuộc bằng lệnh:
+### Bước 1: Cài đặt môi trường
+
+Khuyến nghị dùng môi trường Conda riêng để dễ tái lập trên máy khác.
+
+1. Tạo môi trường:
 ```bash
-pip install -r requirements.txt
+conda env create -f environment.yml
+conda activate yolov8-p2
+```
+2. Cài `torch` + `torchvision` theo CUDA của GPU (cài RIÊNG, không nằm trong requirements). Ví dụ cho CUDA 12.4 (đã test trên RTX 4060):
+```bash
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+```
+Nếu GPU/CUDA khác, đổi `cu124` cho phù hợp (xem https://pytorch.org). Kiểm tra:
+```bash
+python -c "import torch; print(torch.__version__, torch.cuda.is_available())"
 ```
 
+(Hoặc không dùng conda thì: tạo venv rồi `pip install -r requirements.txt` và cài torch như trên.)
+
 ### Bước 2: Chuẩn bị dữ liệu
-1. **Giải nén và cấu trúc dữ liệu:**
-   Đầu tiên, bạn cần chạy bash script để giải nén file `URPC2020.zip` và sắp xếp ảnh, nhãn vào các thư mục theo chuẩn của YOLO:
-   ```bash
-   cd preprocessing_data
-   bash scripts.sh
-   cd ..
+
+Chạy mọi lệnh từ thư mục gốc của repo.
+
+1. **Đặt dataset:** copy/giải nén dataset URPC2020 vào `data/URPC2020` với cấu trúc:
+   ```
+   data/URPC2020/{train,valid,test}/{images,labels}
    ```
 
-2. **Tiền xử lý tăng cường ảnh:**
-   Chạy script `clahe.py` để áp dụng cân bằng trắng (Color Correction) và thuật toán CLAHE lên các ảnh trong tập dữ liệu. Dữ liệu đầu ra sẽ nằm ở thư mục `URPC2020_CLAHE`:
+2. **Chuẩn hoá sang cấu trúc YOLO (`data/URPC2020_YOLO`):**
+   ```bash
+   mkdir -p data/URPC2020_YOLO/images/{train,val,test} data/URPC2020_YOLO/labels/{train,val,test}
+   cp data/URPC2020/train/images/* data/URPC2020_YOLO/images/train/
+   cp data/URPC2020/train/labels/* data/URPC2020_YOLO/labels/train/
+   cp data/URPC2020/valid/images/* data/URPC2020_YOLO/images/val/
+   cp data/URPC2020/valid/labels/* data/URPC2020_YOLO/labels/val/
+   cp data/URPC2020/test/images/*  data/URPC2020_YOLO/images/test/
+   cp data/URPC2020/test/labels/*  data/URPC2020_YOLO/labels/test/
+   ```
+
+3. **Tiền xử lý tăng cường ảnh** (Color Correction + CLAHE) → `data/URPC2020_CLAHE`:
    ```bash
    python preprocessing_data/clahe.py
    ```
 
-3. **Tạo file cấu hình dữ liệu:**
-   Chạy script để tạo file `data.yaml` nằm trong thư mục `URPC2020_CLAHE`:
+4. **Tạo file cấu hình `data/URPC2020_CLAHE/data.yaml`:**
    ```bash
    python preprocessing_data/create_yaml.py
    ```
