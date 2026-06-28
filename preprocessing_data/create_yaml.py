@@ -4,10 +4,10 @@ import os
 dataset_path = os.path.abspath("data/URPC2020_CLAHE")
 
 class_names = [
-    "holothurian",
     "echinus",
-    "scallop",
-    "starfish"
+    "starfish",
+    "holothurian",
+    "scallop"
 ]
 
 data = {
