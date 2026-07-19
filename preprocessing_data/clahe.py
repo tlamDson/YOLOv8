@@ -93,6 +93,10 @@ if __name__ == "__main__":
         input_label_dir = f"{src_root}/labels/{folder_name}"
         output_label_dir = f"{dst_root}/labels/{folder_name}"
 
+        # Xóa output cũ để tránh lẫn ảnh split trước
+        if os.path.exists(output_img_dir):
+            shutil.rmtree(output_img_dir)
+
         # 1. Xử lý ảnh
         if os.path.exists(input_img_dir):
             process_dataset(input_img_dir, output_img_dir)

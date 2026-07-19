@@ -41,12 +41,12 @@ model.train(
     data="data/URPC2020_CLAHE/data.yaml",
     imgsz=960,
     epochs=100,
-    batch=4,
+    batch=16,  # paper; RTX 4060 8GB dùng batch=4-8
     optimizer="AdamW",
     device=0,
     workers=8,
     amp=True,
-    name="full_p2_s",
+    name="full_p2_s_paper",
     exist_ok=False,
     verbose=False,
 )
