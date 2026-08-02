@@ -3,11 +3,14 @@ import os
 
 dataset_path = os.path.abspath("data/URPC2020_CLAHE")
 
+# Thứ tự phải khớp chỉ số lớp trong file nhãn, xác minh bằng số box:
+# 5537 / 22343 / 6720 / 6841 — class 1 chiếm 54% tổng box, trong URPC2020
+# chỉ echinus (cầu gai) mới áp đảo như vậy.
 class_names = [
-    "echinus",
-    "starfish",
     "holothurian",
-    "scallop"
+    "echinus",
+    "scallop",
+    "starfish"
 ]
 
 data = {
