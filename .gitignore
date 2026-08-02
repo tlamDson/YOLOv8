@@ -5,8 +5,10 @@ data/
 runs/
 logs/
 
-# Model weights
+# Model weights — pretrained COCO tải tự động, không cần commit
 *.pt
+# ...nhưng checkpoint kết quả ablation thì giữ lại để chia sẻ
+!kaggle_ablation_results/**/*.pt
 
 # Python
 __pycache__/
