@@ -41,10 +41,10 @@ model.train(
     data="data/URPC2020_CLAHE/data.yaml",
     imgsz=960,
     epochs=100,
-    batch=16,  # paper; RTX 4060 8GB dùng batch=4-8
+    batch=4,  # paper=16; RTX 4060 8GB dùng batch=4-8; Mac 16GB unified memory (MPS) dùng batch=4
     optimizer="AdamW",
-    device=0,
-    workers=8,
+    device="mps",
+    workers=4,
     amp=True,
     name="full_p2_s_paper",
     exist_ok=False,
